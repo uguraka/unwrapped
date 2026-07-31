@@ -1,204 +1,229 @@
 # unwrapped
 
-Spotify dinleme geçmişinin tam dökümü — Wrapped'in göstermedikleri dâhil.
+Your full Spotify listening history, unpacked in your own browser — including
+everything Wrapped leaves out.
 
-Arşivini tarayıcıya bırakırsın, on yıllık dinleme geçmişin 14 bölümlük bir rapora
-dönüşür. **Hiçbir şey yüklenmez.** Sunucu yok, hesap yok, çerez yok, analitik yok:
-zip senin diskinde açılır, hesaplama senin cihazında yapılır. Kayıtlardaki
-`ip_addr` alanı hiç okunmaz.
+**English** · [Türkçe](README.tr.md)
 
-Arayüz **Türkçe ve İngilizce**; sağ alttaki düğmeyle anında geçilir, seçim
-tarayıcıda hatırlanır. Sayı, tarih ve yüzde biçimleri de dile göre değişir.
+[**Open the live demo →**](https://example.github.io/unwrapped/#demo) *(sample
+data, no sign-up, nothing to install)*
 
-**[Canlı demo →](#)** · örnek arşivle gezmek için "Örnek veriyle gez"e bas,
-kendi verini beklemene gerek yok.
+![The report, opened on the sample archive](docs/report.png)
 
----
+Spotify Wrapped looks at one year and shows only the flattering parts. The same
+export also knows which tracks you skip in the first eight seconds, how your
+listening hours drifted across a decade, which artist fell out of your top ten,
+and how many days you never opened the app at all. unwrapped shows all of it.
 
-## Neden
+## Nothing is uploaded
 
-Wrapped yılda bir kez, sadece o yıla bakar ve yalnızca gurur duyulacak
-istatistikleri gösterir. Oysa aynı arşivde şunlar da var:
+There is no server, no account, no cookie and no analytics. The archive is
+unzipped and analysed entirely in the page, and the `ip_addr` field present in
+every Spotify record is never read. Open the network tab to confirm it: once the
+page has loaded, it makes no requests at all.
 
-- **Yarıda bıraktıkların.** Hangi parçaya kaçıncı saniyede ileri tuşuna bastığın.
-- **Keşif oranın.** Yeni müziğe ayırdığın payın yıllar içinde nasıl kapandığı.
-- **Sıralamanın el değiştirmesi.** Bir sanatçının ilk 10'dan 71. sıraya düşüşü.
-- **Ritmin.** Gün × saat ısı haritası, aktif olmadığın günler, sessiz dönemler.
-- **Nerede olduğun.** Her kaydın bağlantı ülkesi — arşivin en beklenmedik alanı.
-- **Saplantıların.** Bir günde 40 kez çaldığın parça.
+That is also why the whole thing is a handful of static files. It runs from
+GitHub Pages, from a local folder, or from a USB stick.
 
-## Kullanımı
+## Getting your archive
 
-Arşivi Spotify'dan istemen gerekiyor: **Hesap → Gizlilik ayarları → Extended
-streaming history**. Hazırlanması birkaç hafta sürebiliyor. (Bunun kısa yolu yok:
-Web API'de dinleme geçmişi uç noktası bulunmuyor, `recently-played` yalnızca son
-50 parçayı verir. Geçmişe dönük tek kaynak bu ihraç.)
+Spotify has to prepare it for you:
 
-Gelen `my_spotify_data.zip`'i sayfaya sürükle. Zip'i açmana bile gerek yok.
-Tek tek `Streaming_History_*.json` dosyaları da kabul edilir.
+**Account → Privacy settings → Extended streaming history**
 
-### Kendi kopyanı çalıştırmak
+It usually arrives by email within a few weeks. When it does, drop the
+`my_spotify_data.zip` straight onto the page — there is no need to unzip it.
+Loose `Streaming_History_*.json` files work too.
 
-Derleme adımı yok — dosyalar olduğu gibi servis edilir:
+> There is no faster route. The Spotify Web API has no listening-history
+> endpoint: `recently-played` returns the last 50 tracks and cannot page further
+> back. This export is the only source for your own past.
+
+## What is inside
+
+Fourteen sections, 32 charts, and a table under every one of them.
+
+| Section | What it covers |
+|---|---|
+| **Top** | Most played artists, tracks and albums; how much of each album you actually worked through; the champion of every year |
+| **Genres** | Genre breakdown and how each genre's share moved over the years *(optional — see below)* |
+| **Timeline** | Listening by year, month by month, and a running total |
+| **Rhythm** | Day × hour heatmap, how your schedule drifted year over year, weekdays versus weekends, hour and season profiles |
+| **Calendar** | Every single day as one square |
+| **Skipping** | Skip rate over time and by hour, how far into a track you bail, the tracks you abandon most |
+| **Discovery** | New artists per year, discovery share, rank movement, comebacks |
+| **Loyalty** | Lorenz curve and Gini, concentration in your top 10 and top 50, the artists you never dropped |
+| **Obsessions** | Most repeated track in a single day and in a single week |
+| **Sessions** | Length distribution and your ten longest sittings |
+| **Habits** | Device breakdown, shuffle and offline rates |
+| **Night** | What plays between midnight and 5am, plus the first and last track of each day |
+| **Geography** | Connection countries and when you were in them |
+| **Records** | Heaviest day and week, longest streak, longest silences |
+
+### Filters apply to everything at once
+
+![The rhythm section](docs/rhythm.png)
+
+The row above the report narrows every section together: pick a year, switch to
+the *Night 00–05* or *Skipped only* slice, or click any artist row to recompute
+the entire report for that artist alone. On a decade of listening a full
+recomputation takes about half a second, so it feels immediate.
+
+### Skipping, in detail
+
+![The skipping section](docs/skipping.png)
+
+### Shareable cards
+
+![The card viewer](docs/cards.png)
+
+Eight 1080×1350 cards, browsable one at a time with the arrows, the ← → keys or a
+swipe. Download one or all of them. The PNG is drawn by canvas inside the page,
+so these do not leave your device either unless you share them yourself.
+
+### Two languages
+
+The interface is available in English and Turkish, switchable at any time from
+the button in the bottom right. Numbers, dates and percentages follow the chosen
+language (`12,345.7` against `12.345,7`), and the choice is remembered.
+
+## Running your own copy
+
+There is no build step. The files are served as they are:
 
 ```bash
-git clone https://github.com/<kullanıcı>/unwrapped.git
+git clone https://github.com/<user>/unwrapped.git
 cd unwrapped
-python3 -m http.server 8000     # ya da herhangi bir statik sunucu
+python3 -m http.server 8000     # or any static file server
 ```
 
-Sonra `http://localhost:8000` adresini aç. GitHub Pages'e koymak için deponun
-kökünü yayınlamak yeterli.
+Then open <http://localhost:8000>. To publish it, point GitHub Pages at the
+repository root; there is nothing else to configure.
 
-> `file://` üzerinden de çalışır ama modül worker'ları engellendiği için analiz
-> ana iş parçacığına düşer; büyük arşivlerde sekme birkaç saniye donar.
+> Opening `index.html` over `file://` also works, but module workers are blocked
+> there, so parsing falls back to the main thread and a large archive will freeze
+> the tab for a few seconds. A static server is better.
 
-## Neler var
+## Genres are optional
 
-| Bölüm | İçerik |
-|---|---|
-| Zirveler | En çok dinlenen sanatçı, parça, albüm; albümlerin ne kadarını dinlediğin; yılın şampiyonları |
-| Türler | Tür dağılımı ve türlerin yıllara göre seyri *(opsiyonel, aşağıya bak)* |
-| Zaman | Yıllık ve aylık dinleme eğrisi, biriken toplam |
-| Ritim | Gün × saat ısı haritası, programın yıllar içindeki kayması, hafta içi/hafta sonu karşılaştırması, saat/gün/mevsim profilleri |
-| Takvim | Her günün ayrı karesi, GitHub tarzı |
-| Yarıda bırakma | Atlama oranı, saate göre atlama, parçanın neresinde bıraktığın, en çok atlananlar |
-| Keşif | Yeni sanatçılar, keşif payı, sıralama değişimi, geri dönenler |
-| Bağlılık | Lorenz eğrisi, Gini, yoğunlaşma, hiç bırakmadıkların |
-| Saplantı | Bir gün ve bir haftada en çok tekrarlananlar |
-| Seanslar | Uzunluk dağılımı, en uzun 10 seans |
-| Davranış | Cihaz kırılımı, karıştır ve çevrimdışı oranları |
-| Gece | 00–05 arası dinleme, günün ilk ve son parçası |
-| Coğrafya | Bağlantı ülkeleri ve tarihleri |
-| Rekorlar | En yoğun gün ve hafta, en uzun seri, en uzun sessizlikler |
+Spotify's export contains **no genre field at all**. Genre exists only on the Web
+API's artist endpoint, so this one section is opt-in: press **Fetch genres** and
+supply your own Spotify app Client ID. Requests then go straight from your
+browser to Spotify — the archive itself is never sent anywhere — and the result
+is cached in `localStorage`, so a second visit costs nothing.
 
-Üstteki filtre satırı her şeyi birlikte daraltır: yıl seç, "Gece 00–05" ya da
-"Yarıda bırakılanlar" kesitine geç, ya da bir sanatçı satırına tıklayıp bütün
-raporu ona göre yeniden hesapla. Onbinlerce kayıtta bile anında döner.
+Setting it up takes two minutes: create a free app in the
+[Spotify developer dashboard](https://developer.spotify.com/dashboard) and add
+your deployment's `callback.html` URL as a Redirect URI. The dialog shows the
+exact string to paste.
 
-**Kartlar** düğmesi paylaşılabilir 1080×1350 PNG'ler üretir. Sekiz kart tek tek
-gezilir (oklar, ← → tuşları, mobilde kaydırma), teker teker ya da topluca
-indirilir. Görsel de tarayıcıda oluşur, hiçbir yere gönderilmez.
+Everything except that one section works without it.
 
-## Türler hakkında
+## Three quirks of the data
 
-Spotify'ın verdiği dosyalarda **tür alanı yok.** Tür yalnızca Web API'nin
-sanatçı ucundan geliyor. O yüzden bu bölüm opsiyonel: "Türleri getir" düğmesiyle
-kendi Spotify uygulama kimliğini girip türleri çekebilirsin. İstekler doğrudan
-tarayıcından Spotify'a gider, arada sunucu yoktur, arşivin gönderilmez. Sonuç
-`localStorage`'a yazılır, ikinci açılışta tekrar çekilmez.
+These change how the numbers should be read, so they are worth stating plainly:
 
-Bunu istemiyorsan rapor türler dışında eksiksiz çalışır.
+1. **The `skipped` field is unreliable.** It is set on only a small fraction of
+   the plays that really did end with the next button. Every skip figure here
+   comes from `reason_end = "fwdbtn"` instead, which is the honest signal.
+2. **Track length is missing.** Each track's duration is therefore taken to be
+   the longest play ever recorded for it. That is correct for anything finished
+   at least once, which covers nearly everything played more than twice.
+3. **Rows repeat.** The per-year files overlap at their boundaries. Duplicates
+   are dropped on `(ts, uri, ms_played)` and the count appears in the footer.
 
-## Verinin bilmen gereken üç tuhaflığı
+The `platform` field is free text with dozens of variants
+(`Android OS 13 API 33 (…)`), collapsed here into device families.
 
-Bunlar rapordaki hesapları doğrudan etkiliyor, o yüzden açıkça yazıyorum:
+## How it works
 
-1. **`skipped` alanı güvenilmez.** Ham veride kayıtların yalnızca küçük bir
-   kısmında `true` görünürken `reason_end = "fwdbtn"` (ileri tuşu) dörtte birinde
-   çıkıyor. Buradaki bütün atlama hesapları ileri tuşu sinyaline dayanır.
-2. **Parça süresi yok.** Bu yüzden bir parçanın süresi, o parçanın *gördüğümüz en
-   uzun çalınma değeri* kabul edilir. En az bir kez sonuna kadar dinlenmiş her
-   parça için bu doğru sonucu verir.
-3. **Yinelenen satırlar var.** Yıllık dosyalar sınırlarda üst üste biniyor;
-   `(ts, uri, ms_played)` üçlüsüne göre ayıklanır ve kaç satır atıldığı raporun
-   dibinde yazar.
-
-Bir de: `platform` alanı `Android OS 8.1.0 API 27 (HUAWEI, SNE-LX1)` gibi onlarca
-serbest metin içeriyor, cihaz ailesine indirilir.
-
-## Nasıl çalışıyor
-
-Bir on yıllık arşiv ~130.000 kayıt ve ~104 MB JSON demek. Ham nesneleri
-tutmak birkaç yüz MB'a çıkar ve telefonu öldürür. Onun yerine her dosya tek tek
-açılır, hemen kolonlara katlanır ve bırakılır:
+A decade of listening is roughly 130,000 plays and 104 MB of JSON. Keeping the
+parsed objects around costs a few hundred megabytes, which a phone will not
+tolerate, so each file is inflated, folded into typed-array columns, and released
+before the next one is read.
 
 ```
-zip  →  DecompressionStream('deflate-raw')  →  JSON.parse (dosya dosya)
-     →  typed array kolonları + string tablosu
+zip → DecompressionStream('deflate-raw') → JSON.parse (file by file)
+    → typed-array columns + interned strings
 ```
 
-On yıllık gerçek bir arşivde ölçülen (`node --expose-gc tools/bench.mjs`):
+Measured on a real ten-year archive with `node --expose-gc tools/bench.mjs`:
 
 | | |
 |---|---|
-| Kayıt | 130.474 (887 yinelenen ayıklandı) |
-| Yükleme | 1,6 sn — zip'i açmak dâhil |
-| Tam istatistik geçişi | 0,57 sn |
-| Kolonlar | 4,36 MB typed array + 0,93 MB string |
-| Yükleme anında kullanılan heap | 93 MB (JSON geçici nesneleri) |
-| Toplama sonrası kalıcı | **9 MB** |
+| Plays | 130,474 (887 duplicates dropped) |
+| Load, including unzip | 1.0 s |
+| Full statistics pass | 0.42 s |
+| Columns | 4.36 MB typed arrays + 0.93 MB strings |
+| Heap in use while parsing | 170 MB (transient JSON) |
+| Retained afterwards | **9 MB** |
 
-Ham nesneleri tutan naif bir yaklaşımın 200 MB'ın üstünde kalıcı ayak izi olurdu.
-Bütün istatistikler bu kolonlar üzerinde düz döngüler olduğu için tam yeniden
-hesaplama yarım saniye sürer — filtrelerin anında dönmesinin sebebi bu.
+Every statistic is a flat loop over those columns, which is what makes the
+filters instant.
 
-Zip okuyucu ve grafik motoru elle yazıldı; **hiçbir bağımlılık yok** — ne çalışma
-zamanında ne de derlemede.
+**No dependencies.** The zip reader, the chart engine and the translations are
+all in the repository. Nothing to install, nothing to bundle.
+
+## Project layout
 
 ```
-index.html          sayfa
-app.css             tek stil dosyası, açık/koyu tema
-callback.html       yalnızca OAuth açılır penceresi için
+index.html          the page
+app.css             one stylesheet, light and dark
+callback.html       used only by the OAuth popup
 src/
-  i18n.js           Türkçe/İngilizce metinler, dile duyarlı sayı biçimi
-  unzip.js          ZIP merkezi dizini + platformun kendi inflate'i
-  columns.js        kolonlar, string tablosu, cihaz normalizasyonu
-  loader.js         dosyaları kolonlara çevirir (tarayıcı ve Node'da aynı)
-  worker.js         analizi ana iş parçacığından çıkarır
-  stats.js          20 analiz bölümü, hepsi bir "görünüm" üzerinde
-  charts.js         inline SVG grafikler
-  render.js         raporu kurar (saf: istatistik girer, HTML çıkar)
-  main.js           sayfa bağlantıları, filtreler, tema
-  cards.js          paylaşılabilir kartlar ve PNG
-  enrich.js         opsiyonel Spotify API tür zenginleştirmesi
-tools/
-  make-sample.mjs   sentetik örnek arşiv üretir
-  test.mjs          test paketi
-  bench.mjs         yükleme ölçümü
-  verify.mjs        Python prototipine karşı doğrulama
-  drive.mjs         headless Chrome sürücüsü (ekran görüntüsü, konsol)
-reference/          ilk Python prototipi — ürün değil, referans
+  i18n.js           English and Turkish strings, locale-aware formatting
+  unzip.js          ZIP central directory + the platform's own inflate
+  columns.js        columnar dataset, string interning, device families
+  loader.js         files -> columns (identical in browser and Node)
+  worker.js         keeps parsing off the main thread
+  stats.js          twenty analysis sections, all computed over one view
+  charts.js         inline SVG charts
+  render.js         builds the report (pure: stats in, HTML out)
+  main.js           page wiring, filters, language, theme
+  cards.js          shareable cards and PNG export
+  enrich.js         optional Spotify API genre lookup
+sample/             synthetic archive used by the demo and the tests
+tools/              generator, tests, benchmark, headless-Chrome driver
+reference/          the original Python prototype, kept for cross-checking
 ```
 
-## Geliştirme
+## Development
 
 ```bash
-node tools/test.mjs                          # 47 test, yalnızca sentetik veri
-node tools/make-sample.mjs                   # örnek arşivi yeniden üret
-node tools/bench.mjs <arşiv>                 # yükleme süresi ve bellek
-node tools/drive.mjs http://localhost:8000 out.png --click='#demo' \
+node tools/test.mjs                # 47 tests, synthetic data only
+node tools/make-sample.mjs         # regenerate the sample archive
+node tools/bench.mjs <archive>     # load time and memory
+node tools/drive.mjs <url> out.png --click='#demo' \
      --wait='document.querySelector("#report .filters")'
 ```
 
-Testler yalnızca `sample/` içindeki sentetik arşivi okur. Bu bilinçli: kendi
-dinleme geçmişiyle test eden bir depo yayınlanamaz ve katkıda bulunan onu
-çalıştıramaz.
+The test suite reads only the synthetic archive in `sample/`. That is deliberate:
+a repository whose tests need someone's real listening history cannot be
+published, and a contributor could not run them.
 
-`reference/python-prototype/` ilk keşif aracıdır. `tools/verify.mjs` JS portunu
-onun sayılarına karşı sınar; port yazarken üç gerçek hata orada yakalandı
-(güvenilmez `skipped` alanı, veri maksimumunun altında kalan eksen tavanı,
-takvim ısı haritasının lineer ölçekte tek renge düşmesi).
+`reference/` holds the Python prototype this was ported from.
+`tools/verify.mjs` checks 36 computed values against it on a real archive, so a
+change that silently alters a definition fails loudly.
 
-### Katkı
+### Adding a chart
 
-Grafik eklerken üç kural var, hepsi ölçülebilir sebeplerle:
+Three rules, each with a measurable reason:
 
-- **Bir seri, bir renk.** Sıralı listelerde bar uzunluğu değeri zaten kodluyor;
-  üstüne renk rampası koymak aynı bilgiyi iki kez çizmektir.
-- **Her grafiğin tablo ikizi olur.** Hiçbir değer yalnızca renge veya hover'a
-  bağlı kalmaz.
-- **Eksen tavanı veri maksimumunu kapsar.** Aksi halde çubuklar çizim alanının
-  dışına taşar.
+- **One series, one colour.** In a ranked list the bar length already encodes the
+  value; a colour ramp on top draws the same information twice.
+- **Every chart gets a table twin.** No value may be reachable only through
+  colour or a hover.
+- **The axis ceiling must cover the data maximum,** or marks overflow the plot.
 
-Grafikler sabit bir birim uzayında çizildiği için her çağrı kabının gerçek
-genişliğini geçmek zorundadır (`W_FULL`, `W_HALF`, `W_NARROW`); yoksa 11 piksellik
-yazı telefonda 4 piksele iner.
+Charts are drawn in a fixed unit space, so every call passes the real width of
+its container (`W_FULL`, `W_HALF`, `W_NARROW`). Without it, 11-pixel labels
+render at four pixels on a phone.
 
-Metin eklerken sabit dizi yazma: her şey `src/i18n.js` içindeki sözlükten gelir ve
-iki dilde de bulunmak zorundadır — testler eksik anahtarı ve doldurulmamış
-`{yer}` tutucusunu yakalar.
+### Adding text
 
-## Lisans
+Strings live in `src/i18n.js` and must exist in both languages. The tests fail on
+a missing key or an unfilled `{placeholder}`.
 
-MIT. `sample/` altındaki katalog tamamen kurgusaldır.
+## License
+
+MIT. The catalogue under `sample/` is entirely fictional.
