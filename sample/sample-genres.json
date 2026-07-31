@@ -1,0 +1,695 @@
+{
+ "source": "sample",
+ "artists": {
+  "Velvet Meridian": [
+   "prog rock"
+  ],
+  "Hollow Cathedral": [
+   "prog rock"
+  ],
+  "The Longitude": [
+   "prog rock"
+  ],
+  "Amber Transit": [
+   "prog rock"
+  ],
+  "Distant Fever": [
+   "prog rock"
+  ],
+  "Silver Choir": [
+   "prog rock"
+  ],
+  "Iron Machine": [
+   "prog rock"
+  ],
+  "Salt Chorus": [
+   "prog rock"
+  ],
+  "Northern Thunder": [
+   "prog rock"
+  ],
+  "Hollow Ocean": [
+   "prog rock"
+  ],
+  "Velvet Engine": [
+   "prog rock"
+  ],
+  "Wild Highway": [
+   "prog rock"
+  ],
+  "Burning Orchestra": [
+   "prog rock"
+  ],
+  "Northern Winter": [
+   "prog rock"
+  ],
+  "Electric Project": [
+   "prog rock"
+  ],
+  "Hollow Project": [
+   "prog rock"
+  ],
+  "Copper Mule": [
+   "classic rock"
+  ],
+  "The Salt Riders": [
+   "classic rock"
+  ],
+  "Northbound Sons": [
+   "classic rock"
+  ],
+  "Grand Lantern": [
+   "classic rock"
+  ],
+  "Ash & Anchor": [
+   "classic rock"
+  ],
+  "Golden Thunder": [
+   "classic rock"
+  ],
+  "Paper Assembly": [
+   "classic rock"
+  ],
+  "Slow Ocean": [
+   "classic rock"
+  ],
+  "Electric Assembly": [
+   "classic rock"
+  ],
+  "Paper Cathedral": [
+   "classic rock"
+  ],
+  "Golden Machine": [
+   "classic rock"
+  ],
+  "Iron Brigade": [
+   "classic rock"
+  ],
+  "Iron Union": [
+   "classic rock"
+  ],
+  "Paper Engine": [
+   "classic rock"
+  ],
+  "Iron Riddle": [
+   "classic rock"
+  ],
+  "Midnight Signal": [
+   "classic rock"
+  ],
+  "Glass Winter": [
+   "classic rock"
+  ],
+  "Iron Sermon": [
+   "heavy metal"
+  ],
+  "Blacktooth Choir": [
+   "heavy metal"
+  ],
+  "Vault of Hours": [
+   "heavy metal"
+  ],
+  "Steel Marigold": [
+   "heavy metal"
+  ],
+  "Northern Mountain": [
+   "heavy metal"
+  ],
+  "Distant Riddle": [
+   "heavy metal"
+  ],
+  "Midnight Club": [
+   "heavy metal"
+  ],
+  "Salt Highway": [
+   "heavy metal"
+  ],
+  "Salt Club": [
+   "heavy metal"
+  ],
+  "Broken Garden": [
+   "heavy metal"
+  ],
+  "Glass Engine": [
+   "heavy metal"
+  ],
+  "Midnight Harbour": [
+   "heavy metal"
+  ],
+  "Burning Assembly": [
+   "heavy metal"
+  ],
+  "Crooked Thunder": [
+   "heavy metal"
+  ],
+  "Velvet Mountain": [
+   "heavy metal"
+  ],
+  "Burning Union": [
+   "heavy metal"
+  ],
+  "Concrete Verdict": [
+   "thrash metal"
+  ],
+  "Rust Doctrine": [
+   "thrash metal"
+  ],
+  "Palefire": [
+   "thrash metal"
+  ],
+  "Burning Company": [
+   "thrash metal"
+  ],
+  "Silver Chorus": [
+   "thrash metal"
+  ],
+  "Electric Fever": [
+   "thrash metal"
+  ],
+  "Glass Machine": [
+   "thrash metal"
+  ],
+  "Midnight Kingdom": [
+   "thrash metal"
+  ],
+  "Silver Garden": [
+   "thrash metal"
+  ],
+  "Hollow Choir": [
+   "thrash metal"
+  ],
+  "Electric Company": [
+   "thrash metal"
+  ],
+  "Endless Riddle": [
+   "thrash metal"
+  ],
+  "Bitter Cathedral": [
+   "thrash metal"
+  ],
+  "Midnight Machine": [
+   "thrash metal"
+  ],
+  "Wet Cement Sky": [
+   "grunge"
+  ],
+  "Drowned Radio": [
+   "grunge"
+  ],
+  "Sofa Kingdom": [
+   "grunge"
+  ],
+  "Northern Company": [
+   "grunge"
+  ],
+  "Silver Union": [
+   "grunge"
+  ],
+  "Quiet Signal": [
+   "grunge"
+  ],
+  "Midnight Union": [
+   "grunge"
+  ],
+  "Slow Company": [
+   "grunge"
+  ],
+  "Glass Kingdom": [
+   "grunge"
+  ],
+  "Glass Garden": [
+   "grunge"
+  ],
+  "Burning Mirror": [
+   "grunge"
+  ],
+  "Wild Assembly": [
+   "grunge"
+  ],
+  "Iron Society": [
+   "grunge"
+  ],
+  "Burning Chorus": [
+   "grunge"
+  ],
+  "Wild Thunder": [
+   "grunge"
+  ],
+  "Dune Barge": [
+   "stoner rock"
+  ],
+  "Motorlung": [
+   "stoner rock"
+  ],
+  "Cactus Provider": [
+   "stoner rock"
+  ],
+  "Distant Kingdom": [
+   "stoner rock"
+  ],
+  "Iron Weather": [
+   "stoner rock"
+  ],
+  "Endless Daughter": [
+   "stoner rock"
+  ],
+  "Distant Lantern": [
+   "stoner rock"
+  ],
+  "Quiet Mirror": [
+   "stoner rock"
+  ],
+  "Silver Kingdom": [
+   "stoner rock"
+  ],
+  "Broken Company": [
+   "stoner rock"
+  ],
+  "Quiet Club": [
+   "stoner rock"
+  ],
+  "Salt Orchestra": [
+   "stoner rock"
+  ],
+  "Salt Riddle": [
+   "stoner rock"
+  ],
+  "Delta Fuse": [
+   "blues rock"
+  ],
+  "Hound & Harrow": [
+   "blues rock"
+  ],
+  "Bessie Loud": [
+   "blues rock"
+  ],
+  "Northern Machine": [
+   "blues rock"
+  ],
+  "Salt Lantern": [
+   "blues rock"
+  ],
+  "Slow Assembly": [
+   "blues rock"
+  ],
+  "Quiet Daughter": [
+   "blues rock"
+  ],
+  "Quiet Cathedral": [
+   "blues rock"
+  ],
+  "Broken Highway": [
+   "blues rock"
+  ],
+  "Glass Thunder": [
+   "blues rock"
+  ],
+  "Burning Cathedral": [
+   "blues rock"
+  ],
+  "Midnight Daughter": [
+   "blues rock"
+  ],
+  "Broken Engine": [
+   "blues rock"
+  ],
+  "Hollow Highway": [
+   "blues rock"
+  ],
+  "Kaleido Post": [
+   "psychedelic"
+  ],
+  "Mirror Orchard": [
+   "psychedelic"
+  ],
+  "Slow Bloom Society": [
+   "psychedelic"
+  ],
+  "Distant Mirror": [
+   "psychedelic"
+  ],
+  "Distant Brigade": [
+   "psychedelic"
+  ],
+  "Glass Choir": [
+   "psychedelic"
+  ],
+  "Paper Mirror": [
+   "psychedelic"
+  ],
+  "Bitter Chorus": [
+   "psychedelic"
+  ],
+  "Golden Collective": [
+   "psychedelic"
+  ],
+  "Quiet Brigade": [
+   "psychedelic"
+  ],
+  "Silver Orchestra": [
+   "psychedelic"
+  ],
+  "Distant Ocean": [
+   "psychedelic"
+  ],
+  "Golden Garden": [
+   "psychedelic"
+  ],
+  "Paper Antenna": [
+   "indie rock"
+  ],
+  "Modern Kiosk": [
+   "indie rock"
+  ],
+  "Halfway Ferry": [
+   "indie rock"
+  ],
+  "Tiny Republic": [
+   "indie rock"
+  ],
+  "Electric Machine": [
+   "indie rock"
+  ],
+  "Electric Cathedral": [
+   "indie rock"
+  ],
+  "Broken Society": [
+   "indie rock"
+  ],
+  "Glass Fever": [
+   "indie rock"
+  ],
+  "Broken Kingdom": [
+   "indie rock"
+  ],
+  "Burning Signal": [
+   "indie rock"
+  ],
+  "Bitter Riddle": [
+   "indie rock"
+  ],
+  "Velvet Orchestra": [
+   "indie rock"
+  ],
+  "Burning Daughter": [
+   "indie rock"
+  ],
+  "Golden Society": [
+   "indie rock"
+  ],
+  "Concrete Garden": [
+   "post-punk"
+  ],
+  "Nul Points": [
+   "post-punk"
+  ],
+  "Static Wardrobe": [
+   "post-punk"
+  ],
+  "Bitter Company": [
+   "post-punk"
+  ],
+  "Quiet Weather": [
+   "post-punk"
+  ],
+  "Slow Riddle": [
+   "post-punk"
+  ],
+  "Silver Society": [
+   "post-punk"
+  ],
+  "Burning Winter": [
+   "post-punk"
+  ],
+  "Bitter Lantern": [
+   "post-punk"
+  ],
+  "Endless Society": [
+   "post-punk"
+  ],
+  "Burning Collective": [
+   "post-punk"
+  ],
+  "Wild Fever": [
+   "post-punk"
+  ],
+  "Nachtform": [
+   "electronic"
+  ],
+  "Pallas Loop": [
+   "electronic"
+  ],
+  "Sunken Grid": [
+   "electronic"
+  ],
+  "Ferrite": [
+   "electronic"
+  ],
+  "Midnight Collective": [
+   "electronic"
+  ],
+  "Endless Ocean": [
+   "electronic"
+  ],
+  "Bitter Daughter": [
+   "electronic"
+  ],
+  "Crooked Winter": [
+   "electronic"
+  ],
+  "Wild Weather": [
+   "electronic"
+  ],
+  "Broken Assembly": [
+   "electronic"
+  ],
+  "Bitter Assembly": [
+   "electronic"
+  ],
+  "Wild Animal": [
+   "electronic"
+  ],
+  "Slow Project": [
+   "electronic"
+  ],
+  "Velvet Union": [
+   "electronic"
+  ],
+  "Quiet Society": [
+   "electronic"
+  ],
+  "Lowlight Bureau": [
+   "trip-hop"
+  ],
+  "Molasses Fiction": [
+   "trip-hop"
+  ],
+  "Paper Highway": [
+   "trip-hop"
+  ],
+  "Broken Orchestra": [
+   "trip-hop"
+  ],
+  "Hollow Union": [
+   "trip-hop"
+  ],
+  "Velvet Thunder": [
+   "trip-hop"
+  ],
+  "Salt Harbour": [
+   "trip-hop"
+  ],
+  "Wild Collective": [
+   "trip-hop"
+  ],
+  "Iron Orchestra": [
+   "trip-hop"
+  ],
+  "Silver Cathedral": [
+   "trip-hop"
+  ],
+  "Crooked Project": [
+   "trip-hop"
+  ],
+  "Velvet Fever": [
+   "trip-hop"
+  ],
+  "Rook Avenue": [
+   "hip-hop"
+  ],
+  "Doctor Placeholder": [
+   "hip-hop"
+  ],
+  "Sixteen Bars Down": [
+   "hip-hop"
+  ],
+  "Paper Orchestra": [
+   "hip-hop"
+  ],
+  "Salt Union": [
+   "hip-hop"
+  ],
+  "Midnight Lantern": [
+   "hip-hop"
+  ],
+  "Midnight Brigade": [
+   "hip-hop"
+  ],
+  "Iron Garden": [
+   "hip-hop"
+  ],
+  "Bitter Brigade": [
+   "hip-hop"
+  ],
+  "Broken Daughter": [
+   "hip-hop"
+  ],
+  "Broken Harbour": [
+   "hip-hop"
+  ],
+  "Paper Collective": [
+   "hip-hop"
+  ],
+  "Salt Collective": [
+   "hip-hop"
+  ],
+  "Harbour Lions": [
+   "reggae"
+  ],
+  "Steady Meridian": [
+   "reggae"
+  ],
+  "Quiet Fever": [
+   "reggae"
+  ],
+  "Wild Mirror": [
+   "reggae"
+  ],
+  "Northern Chorus": [
+   "reggae"
+  ],
+  "Crooked Weather": [
+   "reggae"
+  ],
+  "Velvet Garden": [
+   "reggae"
+  ],
+  "Northern Lantern": [
+   "reggae"
+  ],
+  "Crooked Club": [
+   "reggae"
+  ],
+  "Quiet Assembly": [
+   "reggae"
+  ],
+  "Glass Animal": [
+   "reggae"
+  ],
+  "The Gravy Question": [
+   "funk / soul"
+  ],
+  "Brass Umbrella": [
+   "funk / soul"
+  ],
+  "Crooked Society": [
+   "funk / soul"
+  ],
+  "Distant Mountain": [
+   "funk / soul"
+  ],
+  "Wild Machine": [
+   "funk / soul"
+  ],
+  "Crooked Choir": [
+   "funk / soul"
+  ],
+  "Paper Choir": [
+   "funk / soul"
+  ],
+  "Slow Ensemble": [
+   "funk / soul"
+  ],
+  "Crooked Mountain": [
+   "funk / soul"
+  ],
+  "Electric Brigade": [
+   "funk / soul"
+  ],
+  "Midnight Thunder": [
+   "funk / soul"
+  ],
+  "Golden Winter": [
+   "funk / soul"
+  ],
+  "Wilder Ash": [
+   "folk"
+  ],
+  "Two Crows Waiting": [
+   "folk"
+  ],
+  "Harriet Pine": [
+   "folk"
+  ],
+  "Burning Highway": [
+   "folk"
+  ],
+  "Quiet Highway": [
+   "folk"
+  ],
+  "Velvet Harbour": [
+   "folk"
+  ],
+  "Wild Ocean": [
+   "folk"
+  ],
+  "Silver Machine": [
+   "folk"
+  ],
+  "Paper Winter": [
+   "folk"
+  ],
+  "Burning Thunder": [
+   "folk"
+  ],
+  "Northern Choir": [
+   "folk"
+  ],
+  "Electric Garden": [
+   "folk"
+  ],
+  "Glass Society": [
+   "folk"
+  ],
+  "Blue Aperture": [
+   "jazz"
+  ],
+  "The Nightporter Trio": [
+   "jazz"
+  ],
+  "Hollow Signal": [
+   "jazz"
+  ],
+  "Endless Thunder": [
+   "jazz"
+  ],
+  "Midnight Chorus": [
+   "jazz"
+  ],
+  "Distant Chorus": [
+   "jazz"
+  ],
+  "Northern Weather": [
+   "jazz"
+  ],
+  "Bitter Weather": [
+   "jazz"
+  ],
+  "Endless Highway": [
+   "jazz"
+  ],
+  "Endless Machine": [
+   "jazz"
+  ]
+ }
+}

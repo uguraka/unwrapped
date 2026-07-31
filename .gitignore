@@ -1,13 +1,11 @@
 # Personal listening history — never commit this.
-# Spotify's export contains ip_addr on every record.
+# Spotify's export carries ip_addr on every record.
 Spotify Extended Streaming History/
 my_spotify_data.zip
-*.zip
 Streaming_History*.json
 
-# Generated reports (contain your own listening data)
-explore/*.html
-*.html
+# Reports generated from real data
+reference/python-prototype/*.html
 
 __pycache__/
 *.py[cod]
@@ -15,3 +13,4 @@ __pycache__/
 venv/
 .idea/
 .DS_Store
+node_modules/

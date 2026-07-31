@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>unwrapped</title>
+<meta name="description" content="Your Spotify listening history, unpacked in your own browser. Nothing is uploaded.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="unwrapped">
+<meta property="og:description" content="Your full Spotify listening history — including everything Wrapped leaves out. Nothing leaves your device.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+</head>
+<body>
+
+<!-- Giriş ekranı: arşiv yüklenince yerini rapora bırakır. -->
+<div class="landing" id="landing">
+  <div>
+    <h1>un<em>wrapped</em></h1>
+    <p style="margin-top:14px" data-i18n="landing.tagline"></p>
+  </div>
+
+  <div class="drop" id="drop">
+    <p style="margin:0 0 16px;color:var(--ink)">
+      <b data-i18n="landing.dropTitle"></b><br>
+      <span style="color:var(--muted);font-size:13.5px"
+            data-i18n="landing.dropHint"></span></p>
+    <div class="actions">
+      <button class="btn primary" id="pick" type="button" data-i18n="landing.pick"></button>
+      <button class="btn" id="demo" type="button" data-i18n="landing.demo"></button>
+    </div>
+    <input id="file" type="file" class="sr-only" multiple
+           accept=".zip,.json,application/zip,application/json">
+    <div class="progress" id="progress" hidden><i></i></div>
+    <p id="status" style="margin:14px 0 0;font-size:13px" hidden></p>
+  </div>
+
+  <div id="landing-error" hidden></div>
+
+  <div class="privacy">
+    <p style="margin:0 0 8px">
+      <b data-i18n="landing.privacyTitle"></b>
+      <span data-i18n="landing.privacyBody"></span></p>
+    <p style="margin:0" data-i18n="landing.howTo"></p>
+  </div>
+</div>
+
+<!-- Rapor -->
+<div id="app" hidden>
+  <div class="wrap">
+    <div id="report"></div>
+  </div>
+</div>
+
+<div id="tip" role="status" aria-live="polite"></div>
+
+<div class="floating" id="floating">
+  <button class="btn" id="cards" type="button" data-i18n="ui.cards" hidden></button>
+  <button class="btn" id="lang" type="button"></button>
+  <button class="btn" id="theme" type="button" data-i18n="ui.theme"></button>
+</div>
+
+<script type="module" src="src/main.js"></script>
+<noscript>
+  <div class="wrap" style="padding-top:40px">
+    <p>unwrapped needs JavaScript: all analysis happens in your browser, which is
+    also why nothing is ever uploaded.</p>
+  </div>
+</noscript>
+</body>
+</html>

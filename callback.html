@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>unwrapped — yetkilendirme</title>
+<meta name="color-scheme" content="light dark">
+<style>
+  body {
+    margin: 0; min-height: 100svh; display: grid; place-content: center;
+    text-align: center; padding: 24px;
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: Canvas; color: CanvasText;
+  }
+  p { max-width: 34ch; }
+</style>
+</head>
+<body>
+<p id="msg">Yetki alındı, pencere kapanıyor…</p>
+<script>
+/* The OAuth popup's only job: hand the authorization code back to the page that
+   opened it, then close. The code is posted to this exact origin — never to a
+   third party — and no token exchange happens here. */
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var payload = {
+    source: 'unwrapped-auth',
+    code: params.get('code'),
+    state: params.get('state'),
+    error: params.get('error'),
+  };
+  if (window.opener && !window.opener.closed) {
+    window.opener.postMessage(payload, window.location.origin);
+    setTimeout(function () { window.close(); }, 150);
+  } else {
+    document.getElementById('msg').textContent =
+      'Bu sayfayı açan pencere kapanmış. unwrapped\'e dönüp tekrar dene.';
+  }
+})();
+</script>
+</body>
+</html>
